@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output and caches
+dist/
+build/
+coverage/
+.cache/
+*.tsbuildinfo
+.eslintcache
+*.tgz
+
+# Logs
+*.log
+
+# Environment and secrets: never commit credentials (npm tokens, API keys)
+.env
+.env.*
+!.env.example
+.npmrc
+*.key
+*.pem
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
