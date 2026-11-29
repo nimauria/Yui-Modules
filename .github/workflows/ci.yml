@@ -1,0 +1,78 @@
+name: CI
+
+# Yui-Modules depends on the SDK through a sibling checkout:
+#   "@nimauria/yui-sdk": "link:../Yui-SDK/packages/sdk"
+# so both repositories are checked out side by side, as they are locally:
+#   $GITHUB_WORKSPACE/Yui-Modules   (this repository)
+#   $GITHUB_WORKSPACE/Yui-SDK       (public SDK, branch `dev` unless overridden)
+# If the link path in package.json changes, change the checkout paths below too.
+
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      sdk-ref:
+        description: Yui-SDK branch, tag or commit to test against
+        required: false
+        default: dev
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Check, lint, test, verify modules
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: Yui-Modules
+    steps:
+      - name: Check out Yui-Modules
+        uses: actions/checkout@v5
+        with:
+          path: Yui-Modules
+          persist-credentials: false
+
+      - name: Check out Yui-SDK (sibling)
+        uses: actions/checkout@v5
+        with:
+          repository: nimauria/Yui-SDK
+          ref: ${{ inputs.sdk-ref || 'dev' }}
+          path: Yui-SDK
+          persist-credentials: false
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Install dependencies
+        run: corepack pnpm install --frozen-lockfile
+
+      - name: SDK link resolves
+        run: test -f node_modules/@nimauria/yui-sdk/src/index.ts
+
+      - name: Type check
+        run: corepack pnpm run check
+
+      - name: Lint
+        run: corepack pnpm run lint
+
+      - name: Test
+        run: corepack pnpm test
+
+      - name: Verify modules
+        run: corepack pnpm run verify:modules
+
+      - name: README tables match manifests
+        run: corepack pnpm run readme:check
