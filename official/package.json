@@ -1,0 +1,10 @@
+{
+  "name": "@nimauria/yui-modules-official",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Official Yui modules: moderation, automod, welcome, logging, leveling, tickets, roles, custom commands, announcements, utilities.",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

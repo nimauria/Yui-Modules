@@ -1,0 +1,34 @@
+{
+  "name": "yui-modules",
+  "private": true,
+  "type": "module",
+  "description": "Official and community modules for Yui — Yokoso System Assistant.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nimauria/Yui-Modules.git"
+  },
+  "packageManager": "pnpm@12.18.0",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "check": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "test": "vitest run",
+    "verify:modules": "node scripts/verify-modules.ts",
+    "readme:table": "node scripts/manifest-table.ts",
+    "readme:check": "node scripts/manifest-table.ts --check"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@nimauria/yui-sdk": "link:../Yui-SDK/packages/sdk",
+    "@types/node": "^24.0.0",
+    "eslint": "10.15.0",
+    "globals": "17.14.0",
+    "prettier": "^3.10.1",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
+  },
+  "license": "MIT"
+}
