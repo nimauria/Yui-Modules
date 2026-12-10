@@ -12,7 +12,7 @@ import path from 'node:path';
 import type { ModuleManifest } from '@nimauria/yui-sdk';
 import { officialModules } from '../official/src/index.ts';
 
-const PLATFORM: Record<string, string> = { discord: 'Discord', teamspeak: 'TeamSpeak' };
+const PLATFORM: Record<string, string> = { discord: 'Discord', teamspeak: 'TeamSpeak', twitch: 'Twitch', youtube: 'YouTube' };
 const code = (s: string) => `\`${s}\``;
 
 function plan(m: ModuleManifest): string {

@@ -29,36 +29,70 @@ prefix, `!` by default (`!warn`).
 <!-- BEGIN GENERATED: modules -->
 | Module | ID | Platforms | Commands | Plan |
 | --- | --- | --- | --- | --- |
-| **Scheduled announcements** | `yui.announcements` | Discord, TeamSpeak | — | Free + Pro features |
-| **Automod** | `yui.automod` | Discord, TeamSpeak | — | Free (essential) |
-| **Custom commands** | `yui.custom-commands` | Discord, TeamSpeak | `tag` | Free (plan limits) |
-| **Leveling** | `yui.leveling` | Discord, TeamSpeak | `rank`, `leaderboard`, `xp` | Free + Pro features |
+| **Away status** | `yui.afk` | Discord, TeamSpeak, Twitch, YouTube | `afk` | Free |
+| **Scheduled announcements** | `yui.announcements` | Discord, TeamSpeak, Twitch, YouTube | — | Free + Pro features |
+| **Auto replies** | `yui.auto-replies` | Discord, TeamSpeak, Twitch, YouTube | — | Free |
+| **Automod** | `yui.automod` | Discord, TeamSpeak, Twitch, YouTube | `permit` | Free (essential) |
+| **Birthdays** | `yui.birthdays` | Discord, TeamSpeak | `birthday`, `forgetbirthday`, `birthdays` | Free |
+| **Chat control** | `yui.chat-control` | Twitch, YouTube, Discord | `slow` (Twitch, YouTube only), `followers` (Twitch, YouTube only), `subonly` (Twitch, YouTube only), `emoteonly` (Twitch, YouTube only), `uniquechat` (Twitch, YouTube only), `shield` (Twitch, YouTube only), `lockdown` (Twitch, YouTube only), `normal` (Twitch, YouTube only), `nuke` (Twitch, YouTube only), `lockdown-all`, `unlock-all` | Free |
+| **Counting channel** | `yui.counting` | Discord, TeamSpeak, Twitch, YouTube | `counting` | Free |
+| **Creator alerts** | `yui.creator-alerts` | Discord, TeamSpeak, Twitch, YouTube | `share` | Free (plan limits) |
+| **Custom commands** | `yui.custom-commands` | Discord, TeamSpeak, Twitch, YouTube | `tag` | Free (plan limits) |
+| **Community points** | `yui.economy` | Discord, TeamSpeak, Twitch, YouTube | `daily`, `balance`, `pay`, `rich` | Free |
+| **Fun commands** | `yui.fun` | Discord, TeamSpeak, Twitch, YouTube | `eightball`, `roll`, `flip`, `choose`, `rps`, `hug` | Free |
+| **Chat games** | `yui.games` | Discord, TeamSpeak, Twitch, YouTube | `trivia`, `guessnumber`, `scores` | Free |
+| **Giveaways** | `yui.giveaways` | Discord, TeamSpeak, Twitch, YouTube | `giveaway`, `enter`, `draw`, `reroll`, `cancelgiveaway` | Free |
+| **Leveling** | `yui.leveling` | Discord, TeamSpeak, Twitch, YouTube | `rank`, `leaderboard`, `xp` | Free + Pro features |
 | **Server logging** | `yui.logging` | Discord, TeamSpeak | — | Free |
-| **Moderation** | `yui.moderation` | Discord, TeamSpeak | `warn`, `timeout`, `untimeout`, `kick`, `ban`, `unban`, `case`, `history` | Free (essential) |
+| **Moderation** | `yui.moderation` | Discord, TeamSpeak, Twitch, YouTube | `warn`, `timeout`, `untimeout`, `kick` (Discord, TeamSpeak only), `ban`, `unban`, `case`, `history` | Free (essential) |
+| **Promotion tools** | `yui.promo` | Discord, TeamSpeak, Twitch, YouTube | `socials`, `nextstream`, `so` | Free |
+| **Quotes and counters** | `yui.quotes` | Discord, TeamSpeak, Twitch, YouTube | `quote`, `addquote`, `delquote`, `count`, `bump`, `resetcount` | Free |
+| **Member reports** | `yui.reports` | Discord, TeamSpeak, Twitch, YouTube | `report` | Free |
 | **Role management** | `yui.roles` | Discord, TeamSpeak | `roles`, `role`, `temprole` | Free (plan limits) |
+| **Sticky messages** | `yui.sticky` | Discord | — | Free |
+| **Stream alerts** | `yui.stream-alerts` | Twitch, YouTube | — | Free (plan limits) |
+| **Suggestions** | `yui.suggestions` | Discord, TeamSpeak | `suggest`, `vote`, `suggestions`, `decide` | Free |
 | **Tickets** | `yui.tickets` | Discord, TeamSpeak | `ticket`, `close` | Free (plan limits) |
-| **Community utilities** | `yui.utilities` | Discord, TeamSpeak | `userinfo`, `poll` (Discord only), `remind` | Free |
+| **Community utilities** | `yui.utilities` | Discord, TeamSpeak, Twitch, YouTube | `userinfo`, `poll` (Discord only), `remind` | Free |
+| **Voice rooms** | `yui.voice` | Discord, TeamSpeak | — | Free |
 | **Welcome & onboarding** | `yui.welcome` | Discord, TeamSpeak | `rules` | Free |
 
 #### Permissions, events and plan features
 
 | ID | Version | Permissions | Events | Pro features and plan limits |
 | --- | --- | --- | --- | --- |
+| `yui.afk` | 0.1.0 | `platform.message.send`, `core.storage` | `message.create` | — |
 | `yui.announcements` | 0.1.0 | `platform.message.send`, `core.storage` | — | `announcements` capped by `automation.announcements` |
-| `yui.automod` | 0.1.0 | `core.moderation`, `platform.message.send`, `platform.message.delete` | `message.create`, `member.join` | — |
+| `yui.auto-replies` | 0.1.0 | `platform.message.send` | `message.create` | — |
+| `yui.automod` | 0.1.0 | `core.moderation`, `platform.message.send`, `platform.message.delete`, `core.storage` | `message.create`, `member.join` | — |
+| `yui.birthdays` | 0.1.0 | `platform.message.send`, `core.storage` | — | — |
+| `yui.chat-control` | 0.1.0 | `platform.chat.modes`, `platform.member.read`, `core.moderation`, `core.feed`, `core.connections`, `core.storage` | — | — |
+| `yui.counting` | 0.1.0 | `platform.message.send`, `core.storage` | `message.create` | — |
+| `yui.creator-alerts` | 0.1.0 | `core.connections`, `core.connections.mention`, `core.feeds`, `core.storage` | — | `sources` capped by `feeds.sources` |
 | `yui.custom-commands` | 0.1.0 | `platform.message.send` | `message.create` | `commands` capped by `custom-commands.count` |
+| `yui.economy` | 0.1.0 | `platform.message.send`, `core.storage` | — | — |
+| `yui.fun` | 0.1.0 | `platform.message.send` | — | — |
+| `yui.games` | 0.1.0 | `platform.message.send`, `core.storage`, `core.schedule` | `message.create` | — |
+| `yui.giveaways` | 0.1.0 | `platform.message.send`, `core.storage`, `core.schedule`, `core.connections` | — | — |
 | `yui.leveling` | 0.1.0 | `core.leveling`, `platform.message.send`, `platform.member.roles`, `platform.voice.read` | `message.create` | `leveling.multipliers`: Role-based XP multipliers.<br>`rewards` capped by `leveling.rewards` |
 | `yui.logging` | 0.1.0 | `platform.message.send` | `member.join`, `member.leave`, `voice.state`, `message.delete` | — |
 | `yui.moderation` | 0.1.0 | `core.moderation`, `platform.message.send`, `platform.member.read` | — | — |
+| `yui.promo` | 0.1.0 | `platform.message.send`, `core.connections`, `core.connections.mention`, `core.storage` | `stream.event`, `message.create` | — |
+| `yui.quotes` | 0.1.0 | `platform.message.send`, `core.storage` | — | — |
+| `yui.reports` | 0.1.0 | `platform.message.send`, `core.connections` | — | — |
 | `yui.roles` | 0.1.0 | `platform.member.roles`, `platform.message.send`, `core.schedule` | — | `selfRoles` capped by `roles.self-assignable` |
+| `yui.sticky` | 0.1.0 | `platform.message.send`, `platform.message.delete`, `core.storage` | `message.create` | — |
+| `yui.stream-alerts` | 0.1.0 | `platform.message.send`, `platform.chat.modes`, `core.connections`, `core.storage`, `core.schedule` | `stream.event` | `rules` capped by `automation.alert-rules` |
+| `yui.suggestions` | 0.1.0 | `platform.message.send`, `core.storage` | — | — |
 | `yui.tickets` | 0.1.0 | `core.tickets`, `core.storage`, `platform.message.send`, `platform.channel.manage` | `message.create` | `categories` capped by `tickets.categories` |
 | `yui.utilities` | 0.1.0 | `platform.message.send`, `platform.member.read`, `core.storage`, `core.schedule` | — | — |
+| `yui.voice` | 0.1.0 | `platform.channel.manage`, `platform.member.move`, `platform.member.read`, `platform.structure.read`, `platform.voice.read`, `core.storage` | `voice.state` | — |
 | `yui.welcome` | 0.1.0 | `platform.message.send`, `platform.member.roles` | `member.join`, `member.leave` | — |
 <!-- END GENERATED: modules -->
 
-**Plans.** *Essential* modules (moderation and automod) are part of every plan, including Free. Pro-only settings can
+**Plans.** _Essential_ modules (moderation and automod) are part of every plan, including Free. Pro-only settings can
 be changed only while a workspace has Pro. After a downgrade they are kept but inactive, and the module runs with their
-defaults. List settings capped by a plan limit keep all stored items, and only the first *limit* items are active.
+defaults. List settings capped by a plan limit keep all stored items, and only the first _limit_ items are active.
 Plans are enforced by the hosted core, not by module code. Pricing has not been announced yet.
 
 User documentation for each module, including settings and examples, is in
